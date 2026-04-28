@@ -1,0 +1,104 @@
+---
+/**
+ * Banner LGPD — não usa nenhum cookie até consentimento.
+ * Como não há trackers de terceiros no site, o banner serve
+ * de aviso de transparência e registra preferência local.
+ */
+---
+
+<aside
+  id="cookie-banner"
+  class="cookie-banner"
+  role="dialog"
+  aria-label="Aviso de cookies"
+  aria-live="polite"
+  hidden
+>
+  <div class="cookie-banner__content">
+    <p class="cookie-banner__text">
+      Usamos apenas cookies essenciais para o funcionamento deste site. Não
+      coletamos dados para publicidade nem compartilhamos com terceiros. Saiba
+      mais na nossa
+      <a href="/politicas/privacidade">Política de Privacidade</a> e
+      <a href="/politicas/cookies">Política de Cookies</a>.
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="cookie-banner__btn" data-cookie="accept">
+        Entendi
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    var KEY = "encantar:cookie-consent";
+    var banner = document.getElementById("cookie-banner");
+    if (!banner) return;
+    try {
+      if (localStorage.getItem(KEY) === "accepted") return;
+    } catch (e) {
+      return;
+    }
+    banner.hidden = false;
+    banner.querySelector('[data-cookie="accept"]').addEventListener(
+      "click",
+      function () {
+        try {
+          localStorage.setItem(KEY, "accepted");
+        } catch (e) {}
+        banner.hidden = true;
+      }
+    );
+  })();
+</script>
+
+<style>
+  .cookie-banner {
+    position: fixed;
+    inset: auto var(--space-4) var(--space-4) var(--space-4);
+    z-index: var(--z-banner);
+    background: var(--color-surface-dark);
+    color: var(--color-text-on-dark);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-5);
+    max-width: 520px;
+    margin-left: auto;
+  }
+
+  .cookie-banner__content {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .cookie-banner__text {
+    font-size: var(--fs-sm);
+    line-height: var(--lh-relaxed);
+  }
+
+  .cookie-banner__text a {
+    color: var(--color-text-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .cookie-banner__actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+  }
+
+  .cookie-banner__btn {
+    background: var(--color-text-on-dark);
+    color: var(--color-surface-dark);
+    border-radius: var(--radius-full);
+    padding: 0.6rem 1.2rem;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+
+  .cookie-banner__btn:hover {
+    background: var(--color-bg);
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import PageLayout from "~/layouts/PageLayout.astro";
+import Card from "~/components/molecules/Card.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+import Button from "~/components/atoms/Button.astro";
+import { site } from "~/data/site";
+
+const tipos = [
+  {
+    title: "Sugestão",
+    body: "Ideias para melhorar o atendimento, a comunicação ou o funcionamento do projeto.",
+  },
+  {
+    title: "Elogio",
+    body: "Reconhecimento ao trabalho da equipe, profissionais ou serviços prestados.",
+  },
+  {
+    title: "Reclamação",
+    body: "Insatisfação com algum atendimento, conduta ou processo institucional.",
+  },
+  {
+    title: "Denúncia",
+    body: "Comunicação de irregularidade, conduta inadequada ou descumprimento de normas.",
+  },
+  {
+    title: "Solicitação",
+    body: "Pedido de informação, documento ou esclarecimento institucional.",
+  },
+];
+---
+
+<PageLayout
+  title="Ouvidoria"
+  eyebrow="Ouvidoria"
+  pageTitle="Ouvidoria do Projeto Encantar"
+  pageSubtitle="Canal independente para receber manifestações de famílias, profissionais, parceiros e da sociedade. Toda mensagem é registrada e recebe retorno formal."
+  description="Canal de ouvidoria do Projeto Encantar — sugestões, elogios, reclamações, denúncias e solicitações."
+>
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="O que é" />
+      <h2>O que é a ouvidoria</h2>
+      <div class="prose">
+        <p>
+          A ouvidoria é o canal oficial de comunicação entre o público e a
+          instituição. Ela funciona de forma independente e tem como objetivo
+          garantir transparência, escuta ativa e melhoria contínua do projeto.
+        </p>
+        <p class="text-soft">
+          Toda manifestação é tratada com sigilo e respeito. Você pode se
+          identificar ou enviar sua mensagem de forma anônima. A resposta
+          formal é encaminhada no prazo de até 20 dias úteis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Manifestações" />
+      <h2>Tipos de manifestação</h2>
+
+      <div class="grid grid--3" style="margin-top: var(--space-6);">
+        {tipos.map((t) => <Card variant="default" title={t.title}>{t.body}</Card>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container--narrow">
+      <Eyebrow text="Como enviar" />
+      <h2>Como enviar uma manifestação</h2>
+      <p class="lead">
+        Enquanto o formulário web não está em produção, as manifestações são
+        recebidas pelo e-mail institucional. Identifique o assunto como
+        <strong>Ouvidoria</strong> e descreva sua manifestação.
+      </p>
+      <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <Button
+          href={`mailto:${site.organization.email}?subject=Ouvidoria`}
+          variant="primary"
+        >
+          Enviar manifestação por e-mail
+        </Button>
+        <Button href="/politicas/ouvidoria">Política da Ouvidoria</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <Eyebrow text="Compromisso" />
+      <h2>Nosso compromisso de retorno</h2>
+      <p class="lead">
+        Toda manifestação recebe número de protocolo e retorno formal. O
+        prazo padrão é de até 20 dias úteis, prorrogáveis por mais 10
+        mediante justificativa.
+      </p>
+    </div>
+  </section>
+</PageLayout>

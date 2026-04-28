@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from "astro:content";
+import PageLayout from "~/layouts/PageLayout.astro";
+import LegalHold from "~/components/molecules/LegalHold.astro";
+
+export async function getStaticPaths() {
+  const policies = await getCollection("policy");
+  return policies.map((p) => ({
+    params: { slug: p.id },
+    props: { policy: p },
+  }));
+}
+
+const { policy } = Astro.props;
+const { Content } = await render(policy);
+
+const formattedDate = new Date(policy.data.updatedAt).toLocaleDateString(
+  "pt-BR",
+  { day: "2-digit", month: "long", year: "numeric" }
+);
+---
+
+<PageLayout
+  title={policy.data.title}
+  eyebrow="Documentos legais"
+  pageTitle={policy.data.title}
+  pageSubtitle={policy.data.summary}
+  description={policy.data.summary}
+>
+  <section class="section">
+    <div class="container container--narrow">
+      <p class="meta">Atualizada em {formattedDate}</p>
+
+      {
+        policy.data.pendingLegalReview && (
+          <div style="margin-bottom: var(--space-6);">
+            <LegalHold>
+              Esta versão é um esboço técnico. O texto definitivo precisa ser
+              validado pelo departamento jurídico do IBASS antes da
+              publicação oficial.
+            </LegalHold>
+          </div>
+        )
+      }
+
+      <article class="prose policy">
+        <Content />
+      </article>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .policy :global(h2) {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-7);
+  }
+
+  .policy :global(h3) {
+    margin-top: var(--space-5);
+  }
+
+  .policy :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--space-3);
+    font-size: var(--fs-sm);
+  }
+
+  .policy :global(th),
+  .policy :global(td) {
+    text-align: left;
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .policy :global(th) {
+    font-weight: var(--fw-semibold);
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+  }
+</style>

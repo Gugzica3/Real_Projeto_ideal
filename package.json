@@ -1,0 +1,27 @@
+{
+  "name": "projeto-encantar",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site institucional do Projeto Encantar — centro de atendimento em neurodivergência.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "audit": "npm audit --omit=dev"
+  },
+  "dependencies": {
+    "astro": "^6.1.9",
+    "@astrojs/sitemap": "^3.2.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.2",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+---
+interface Props {
+  variant?: "default" | "light";
+}
+const { variant = "default" } = Astro.props;
+const fill = variant === "light" ? "var(--color-text-on-dark)" : "var(--color-primary)";
+---
+
+<svg
+  class="logo"
+  width="28"
+  height="28"
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <rect width="64" height="64" rx="14" fill={fill} />
+  <path
+    d="M32 14c-8 0-14 6-14 14 0 6 4 10 9 13l5 9 5-9c5-3 9-7 9-13 0-8-6-14-14-14z"
+    fill="var(--color-bg)"
+  />
+  <circle cx="32" cy="28" r="5" fill={fill} />
+</svg>

@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+  as?: "span" | "p" | "div";
+}
+const { text, as: Tag = "span" } = Astro.props;
+---
+
+<Tag class="eyebrow">{text}</Tag>

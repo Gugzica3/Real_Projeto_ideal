@@ -1,0 +1,188 @@
+---
+import PageLayout from "~/layouts/PageLayout.astro";
+import Card from "~/components/molecules/Card.astro";
+import FlowStep from "~/components/molecules/FlowStep.astro";
+import Faq from "~/components/molecules/Faq.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+import Button from "~/components/atoms/Button.astro";
+import { careFlow, pillars, familyFAQ } from "~/data/project";
+
+const significados = [
+  {
+    title: "Atendimento gratuito via SUS",
+    body: "Organizamos o acesso para que sua família não tenha custo com esse cuidado.",
+  },
+  {
+    title: "Avaliação cuidadosa",
+    body: "Antes de qualquer intervenção, fazemos uma leitura funcional do caso.",
+  },
+  {
+    title: "Plano individualizado",
+    body: "O atendimento é definido de acordo com as necessidades da sua criança.",
+  },
+  {
+    title: "Apoio à família",
+    body: "O cuidado também inclui orientação e suporte para quem cuida com você.",
+  },
+];
+---
+
+<PageLayout
+  title="Para famílias"
+  eyebrow="Para famílias"
+  pageTitle="Informação clara para quem precisa de cuidado, orientação e confiança."
+  pageSubtitle="Se você está buscando atendimento especializado para uma criança neurodivergente, aqui explicamos como o nosso cuidado funciona, como sua família entra nesse processo e o que esperar de nós desde o primeiro contato."
+  description="Como funciona o atendimento do Projeto Encantar, como sua família acessa e o que esperar do processo."
+>
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Acolhimento" />
+      <h2>Sabemos que a espera pesa.</h2>
+      <div class="prose">
+        <p>
+          Muitas famílias chegam até nós depois de viver meses ou anos de
+          espera, insegurança e falta de orientação. Por isso, nossa
+          comunicação é clara desde o primeiro momento: estamos aqui para
+          organizar esse caminho com mais acolhimento, mais método e mais
+          responsabilidade.
+        </p>
+        <p class="text-soft">
+          Nosso atendimento foi desenhado para ser gratuito via SUS, com base
+          em evidências, integração com a rede pública e suporte às famílias
+          ao longo de todo o processo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Acesso" />
+      <h2>Como sua família entra no nosso cuidado</h2>
+      <p class="lead">
+        Nosso fluxo de entrada acontece por encaminhamento da rede municipal
+        de saúde, com triagem obrigatória e avaliação funcional inicial para
+        todos os pacientes.
+      </p>
+
+      <div class="flow" style="margin-top: var(--space-6);">
+        {careFlow.map((f) => <FlowStep step={f.step} title={f.title} body={f.body} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="O que isso significa" />
+      <h2>O que isso significa para você</h2>
+
+      <div class="grid grid--2" style="margin-top: var(--space-6);">
+        {
+          significados.map((s) => (
+            <Card variant="default" title={s.title}>
+              {s.body}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <Eyebrow text="Cuidado contínuo" />
+          <h2>Nosso cuidado não termina na criança</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Acreditamos que nenhuma família deveria atravessar esse processo
+            sozinha. Por isso, nossa proposta inclui orientação parental,
+            suporte contínuo e integração com a rede de apoio.
+          </p>
+          <p class="text-soft">
+            O objetivo é tornar a sua jornada mais clara, mais humana e mais
+            segura para você e para quem cuida com você.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Modelo" />
+      <h2>Como conduzimos o seu atendimento</h2>
+      <div class="grid grid--4" style="margin-top: var(--space-6);">
+        {pillars.map((p) => <Card variant="default" tag={p.tag}>{p.body}</Card>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <Eyebrow text="Dúvidas" />
+      <h2>Perguntas que muitas famílias fazem</h2>
+      <div style="margin-top: var(--space-5);">
+        <Faq items={familyFAQ} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Confiança" />
+      <h2>Por que você pode confiar no nosso trabalho</h2>
+      <p class="lead">
+        Fomos estruturados para responder a uma demanda pública real com
+        técnica, responsabilidade e acolhimento. Nascemos com governança
+        institucional, fluxo clínico definido e compromisso com evidência e
+        transparência.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <h2>Quer entender o próximo passo da sua família?</h2>
+      <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <Button href="/sobre" variant="primary">Ver como cuidamos</Button>
+        <Button href="/contato">Falar com a equipe</Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 1024px) {
+    .flow {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .flow {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,17 @@
+{
+  "name": "Projeto Encantar",
+  "short_name": "Encantar",
+  "description": "Centro de atendimento em neurodivergência em São José do Rio Preto.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#6a5b8f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

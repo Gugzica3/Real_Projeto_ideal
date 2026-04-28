@@ -1,0 +1,31 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = "Validação jurídica pendente" } = Astro.props;
+---
+
+<aside class="legal-hold" role="note" aria-label="Aviso de validação jurídica">
+  <strong class="legal-hold__title">{title}</strong>
+  <div class="legal-hold__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .legal-hold {
+    background: var(--color-warning-bg);
+    border-left: 4px solid var(--color-warning);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-sm);
+    color: var(--color-warning-text);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-relaxed);
+  }
+
+  .legal-hold__title {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: var(--fw-semibold);
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Button from "~/components/atoms/Button.astro";
+---
+
+<BaseLayout
+  title="Página não encontrada"
+  description="A página que você procurou não existe ou foi movida."
+  noIndex
+>
+  <section class="error">
+    <div class="container error__inner">
+      <span class="error__code">404</span>
+      <h1 class="error__title">Não encontramos essa página.</h1>
+      <p class="error__body">
+        O endereço pode ter mudado, a página pode ter sido movida, ou o link
+        que te trouxe até aqui pode estar incompleto.
+      </p>
+      <div class="error__actions">
+        <Button href="/" variant="primary">Voltar para a Home</Button>
+        <Button href="/contato">Falar com a equipe</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--space-9);
+    background:
+      radial-gradient(
+        ellipse at top right,
+        var(--color-primary-soft) 0%,
+        transparent 60%
+      ),
+      var(--color-bg);
+  }
+
+  .error__inner {
+    max-width: 640px;
+  }
+
+  .error__code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+
+  .error__title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .error__body {
+    color: var(--color-text-soft);
+    font-size: var(--fs-md);
+    line-height: var(--lh-relaxed);
+  }
+
+  .error__actions {
+    margin-top: var(--space-6);
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+</style>

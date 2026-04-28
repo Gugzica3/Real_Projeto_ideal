@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /agradecimento
+
+Sitemap: https://projetoencantar.org/sitemap-index.xml

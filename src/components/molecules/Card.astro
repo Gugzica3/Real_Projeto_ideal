@@ -1,0 +1,93 @@
+---
+interface Props {
+  tag?: string;
+  title?: string;
+  variant?: "default" | "soft" | "outline";
+  class?: string;
+}
+const {
+  tag,
+  title,
+  variant = "default",
+  class: className = "",
+} = Astro.props;
+---
+
+<article class={`card card--${variant} ${className}`.trim()}>
+  {tag && <div class="card__tag">{tag}</div>}
+  {title && <h3 class="card__title">{title}</h3>}
+  <div class="card__body">
+    <slot />
+  </div>
+</article>
+
+<style>
+  .card {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    transition:
+      transform var(--duration-base) var(--easing),
+      box-shadow var(--duration-base) var(--easing);
+  }
+
+  .card--default {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card--default:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card--soft {
+    background: var(--color-surface-alt);
+    border: 1px solid transparent;
+  }
+
+  .card--outline {
+    background: transparent;
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .card__tag {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .card__title {
+    margin-bottom: var(--space-3);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--color-text);
+  }
+
+  .card__body {
+    color: var(--color-text-soft);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-relaxed);
+  }
+
+  :global(.section--dark) .card--default {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--color-border-on-dark);
+    box-shadow: none;
+  }
+
+  :global(.section--dark) .card__title {
+    color: var(--color-text-on-dark);
+  }
+
+  :global(.section--dark) .card__body {
+    color: var(--color-text-on-dark-soft);
+  }
+
+  :global(.section--dark) .card__tag {
+    color: var(--color-text-on-dark-soft);
+  }
+</style>

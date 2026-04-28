@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import PageLayout from "~/layouts/PageLayout.astro";
+import Card from "~/components/molecules/Card.astro";
+
+const policies = await getCollection("policy");
+const order = [
+  "privacidade",
+  "cookies",
+  "termos",
+  "ouvidoria",
+  "acesso-informacao",
+];
+const sorted = [...policies].sort(
+  (a, b) => order.indexOf(a.id) - order.indexOf(b.id)
+);
+---
+
+<PageLayout
+  title="Documentos legais"
+  eyebrow="Documentos"
+  pageTitle="Documentos legais e políticas institucionais"
+  pageSubtitle="Reunimos aqui as políticas que regulam o uso deste site, o tratamento de dados e os canais institucionais. Todas em conformidade com a LGPD e a Lei de Acesso à Informação."
+  description="Política de Privacidade, Cookies, Termos de Uso, Política da Ouvidoria e Política de Acesso à Informação."
+>
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2">
+        {
+          sorted.map((p) => (
+            <a href={`/politicas/${p.id}`} class="policy-link">
+              <Card variant="default" title={p.data.title}>
+                {p.data.summary}
+              </Card>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .policy-link {
+    text-decoration: none;
+    color: inherit;
+  }
+</style>

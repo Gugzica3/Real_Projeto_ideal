@@ -1,0 +1,138 @@
+---
+import PageLayout from "~/layouts/PageLayout.astro";
+import Card from "~/components/molecules/Card.astro";
+import LegalHold from "~/components/molecules/LegalHold.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+import Button from "~/components/atoms/Button.astro";
+import { governance } from "~/data/project";
+import { site } from "~/data/site";
+
+const documentTypes = [
+  {
+    title: "Convênio com a Prefeitura",
+    body: "Documento que formaliza a parceria com o município de São José do Rio Preto, incluindo concessão da área física e repasse de recursos.",
+    status: "Em validação jurídica",
+  },
+  {
+    title: "Termo de Ajustamento de Conduta (TAC)",
+    body: "Instrumento firmado junto ao Ministério Público e à Vara da Infância, com responsabilidades de execução, prazos e métricas.",
+    status: "Em validação jurídica",
+  },
+  {
+    title: "Demonstrativos contábeis",
+    body: "Prestações de contas anuais com aplicação de recursos, fontes financeiras e indicadores assistenciais.",
+    status: "Disponível após o início da operação",
+  },
+  {
+    title: "Plano de cargos e equipe",
+    body: "Composição da equipe técnica, cargos contratados e processos seletivos abertos.",
+    status: "Disponível após o início da operação",
+  },
+];
+---
+
+<PageLayout
+  title="Transparência"
+  eyebrow="Transparência"
+  pageTitle="Transparência institucional do Projeto Encantar"
+  pageSubtitle="Reunimos aqui as informações sobre governança, parcerias institucionais e documentos oficiais. A área de transparência é mantida em conjunto com o IBASS."
+  description="Governança tripartite, documentos institucionais e canais de transparência do Projeto Encantar."
+>
+  <section class="section">
+    <div class="container">
+      <LegalHold title="Página em validação jurídica">
+        Antes de publicar qualquer documento na aba de Transparência, o IBASS
+        precisa validar com seu departamento jurídico quais conteúdos já
+        podem ser divulgados e em qual formato. Esta página descreve a
+        estrutura prevista; os arquivos serão disponibilizados após a
+        validação.
+      </LegalHold>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Governança" />
+      <h2>Governança tripartite</h2>
+      <p class="lead">
+        O Projeto Encantar opera com governança tripartite, unindo execução,
+        articulação pública e fiscalização independente.
+      </p>
+
+      <div class="grid grid--3" style="margin-top: var(--space-6);">
+        {
+          governance.parts.map((p) => (
+            <Card variant="default" title={p.name}>
+              {p.role}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Documentos públicos" />
+      <h2>Documentos institucionais</h2>
+      <p class="lead">
+        Lista dos documentos previstos para publicação. Cada item será
+        disponibilizado após a validação jurídica do IBASS.
+      </p>
+
+      <div class="grid grid--2" style="margin-top: var(--space-6);">
+        {
+          documentTypes.map((d) => (
+            <Card variant="default" tag={d.status} title={d.title}>
+              {d.body}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Acesso à informação" />
+      <h2>Como solicitar acesso à informação</h2>
+      <p class="lead">
+        Pedidos de informação podem ser encaminhados ao e-mail institucional
+        do IBASS. Respondemos no prazo de até 20 dias, prorrogáveis por mais
+        10, conforme a Lei de Acesso à Informação (Lei nº 12.527/2011).
+      </p>
+      <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <Button
+          href={`mailto:${site.organization.email}?subject=Pedido%20de%20acesso%20à%20informação`}
+          variant="primary"
+        >
+          Enviar pedido por e-mail
+        </Button>
+        <Button href="/politicas/acesso-informacao">
+          Política de Acesso à Informação
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <Eyebrow text="Parceiros" />
+      <h2>Parceiros institucionais</h2>
+      <p class="lead">
+        O Projeto Encantar é executado pelo IBASS em parceria com a Prefeitura
+        de São José do Rio Preto, com fiscalização da Vara da Infância e do
+        Ministério Público.
+      </p>
+      <div style="margin-top: var(--space-5);">
+        <Button
+          href={site.organization.site}
+          external
+          variant="primary"
+        >
+          Conhecer o IBASS
+        </Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>

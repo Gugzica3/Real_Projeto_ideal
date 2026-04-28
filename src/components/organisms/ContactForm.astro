@@ -1,0 +1,233 @@
+---
+/**
+ * Formulário de contato — sem backend ativo.
+ * Quando o destinatário for definido, basta apontar `action`
+ * e habilitar o método POST. Honeypot já incluso.
+ */
+---
+
+<form
+  class="form"
+  method="post"
+  action="#"
+  novalidate
+  data-form="contact"
+  aria-describedby="form-status"
+>
+  <div class="form__row">
+    <label for="name">Nome completo *</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      required
+      autocomplete="name"
+      maxlength="120"
+    />
+  </div>
+
+  <div class="form__row form__row--split">
+    <div>
+      <label for="email">E-mail *</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        maxlength="160"
+      />
+    </div>
+    <div>
+      <label for="phone">Telefone (opcional)</label>
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        maxlength="40"
+        inputmode="tel"
+      />
+    </div>
+  </div>
+
+  <fieldset class="form__row">
+    <legend>Você é</legend>
+    <div class="form__radios">
+      <label><input type="radio" name="profile" value="familia" /> Família</label>
+      <label><input type="radio" name="profile" value="profissional" /> Profissional de saúde</label>
+      <label><input type="radio" name="profile" value="imprensa" /> Imprensa</label>
+      <label><input type="radio" name="profile" value="outro" /> Outro</label>
+    </div>
+  </fieldset>
+
+  <div class="form__row">
+    <label for="message">Mensagem *</label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      maxlength="2000"
+    ></textarea>
+  </div>
+
+  <!-- honeypot anti-bot (invisível pra humanos, irresistível pra bots) -->
+  <div class="form__honeypot" aria-hidden="true">
+    <label for="website">Não preencha</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="form__note">
+    Suas informações são tratadas com sigilo conforme nossa
+    <a href="/politicas/privacidade">Política de Privacidade</a>.
+  </p>
+
+  <div class="form__actions">
+    <button type="submit" class="form__submit">Enviar mensagem</button>
+  </div>
+
+  <p id="form-status" class="form__status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form="contact"]');
+  const status = document.getElementById("form-status");
+
+  if (form && status) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      // honeypot: se preenchido, é bot — descarta silenciosamente
+      if (data.get("website")) {
+        status.textContent = "";
+        return;
+      }
+      status.dataset.tone = "info";
+      status.textContent =
+        "O envio do formulário ainda está sendo configurado. Por enquanto, escreva para contato@ibass.com.br.";
+    });
+  }
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 640px;
+  }
+
+  .form__row {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .form__row--split {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 540px) {
+    .form__row--split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form label,
+  .form legend {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-soft);
+  }
+
+  .form input,
+  .form textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--fs-base);
+    transition: border-color var(--duration-fast) var(--easing);
+  }
+
+  .form input:focus,
+  .form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+  }
+
+  .form textarea {
+    resize: vertical;
+    min-height: 140px;
+    font-family: inherit;
+  }
+
+  .form fieldset {
+    border: none;
+  }
+
+  .form__radios {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .form__radios label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+  }
+
+  .form__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form__note {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    line-height: var(--lh-relaxed);
+  }
+
+  .form__actions {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .form__submit {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    border-radius: var(--radius-full);
+    padding: 0.85rem 1.6rem;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    transition: background var(--duration-fast) var(--easing);
+  }
+
+  .form__submit:hover {
+    background: var(--color-primary-hover);
+  }
+
+  .form__status {
+    font-size: var(--fs-sm);
+    color: var(--color-text-soft);
+    min-height: 1.4em;
+  }
+
+  .form__status[data-tone="info"] {
+    color: var(--color-warning-text);
+  }
+</style>

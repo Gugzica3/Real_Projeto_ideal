@@ -1,0 +1,238 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Hero from "~/components/organisms/Hero.astro";
+import Card from "~/components/molecules/Card.astro";
+import FlowStep from "~/components/molecules/FlowStep.astro";
+import StatNumber from "~/components/atoms/StatNumber.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+import Button from "~/components/atoms/Button.astro";
+import LegalHold from "~/components/molecules/LegalHold.astro";
+import {
+  epidemiology,
+  differentials,
+  careFlow,
+  pillars,
+} from "~/data/project";
+import { site } from "~/data/site";
+---
+
+<BaseLayout title={site.name}>
+  <Hero
+    eyebrow="Projeto Encantar"
+    title="Cuidado especializado, humanizado e baseado em evidências para crianças neurodivergentes."
+    subtitle="Iniciativa estruturada para oferecer diagnóstico, tratamento clínico, educacional e terapêutico de excelência para pessoas com TEA, TDAH e outras neurodivergências, com atendimento gratuito via SUS e apoio integral às famílias."
+    actions={[
+      { label: "Conheça o projeto", href: "/sobre", variant: "primary" },
+      { label: "Informações para famílias", href: "/familias" },
+    ]}
+  />
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Contexto epidemiológico" />
+      <h2>Uma demanda urgente que não pode mais esperar</h2>
+      <p class="lead">
+        São José do Rio Preto vive uma demanda crescente por atendimento
+        especializado em neurodivergência, com milhares de famílias em espera
+        e sem perspectiva clara de acesso ao cuidado adequado.
+      </p>
+
+      <div class="grid grid--3" style="margin-top: var(--space-6);">
+        {
+          epidemiology.highlights.map((item) => (
+            <Card variant="default" tag={item.tag}>
+              <StatNumber value={item.number} />
+              <p style="margin-top: var(--space-2);">{item.caption}</p>
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <Eyebrow text="O projeto" />
+          <h2>O que é o Projeto Encantar</h2>
+        </div>
+        <div class="prose">
+          <p>
+            O Projeto Encantar é um centro de atendimento em neurodivergência
+            criado para oferecer cuidado especializado, gratuito e baseado em
+            evidências, com integração entre atendimento clínico, apoio às
+            famílias e articulação com a rede pública de saúde.
+          </p>
+          <p class="text-soft">
+            Mais do que ampliar atendimento, o projeto propõe uma resposta
+            estruturada, humanizada e tecnicamente consistente para uma
+            necessidade pública que cresceu mais rápido do que a rede foi
+            capaz de absorver.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Diferenciais" />
+      <h2>Um modelo construído com ciência, cuidado e responsabilidade pública</h2>
+
+      <div class="grid grid--2" style="margin-top: var(--space-6);">
+        {
+          differentials.map((d) => (
+            <Card variant="default" title={d.title}>
+              {d.body}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Como funciona" />
+      <h2>O atendimento</h2>
+      <p class="lead">
+        O Projeto Encantar foi organizado a partir de um fluxo assistencial
+        claro, com critérios técnicos de entrada, avaliação e acompanhamento.
+      </p>
+
+      <div class="flow" style="margin-top: var(--space-6);">
+        {careFlow.map((f) => <FlowStep step={f.step} title={f.title} body={f.body} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <Eyebrow text="Pilares" />
+      <h2>Os quatro pilares do modelo assistencial</h2>
+
+      <div class="grid grid--4" style="margin-top: var(--space-6);">
+        {
+          pillars.map((p) => (
+            <Card variant="default" tag={p.tag}>
+              {p.body}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <Eyebrow text="Para famílias" />
+          <h2>Informação clara para quem precisa de cuidado, orientação e confiança</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Sabemos que milhares de famílias já enfrentam hoje a espera, a
+            insegurança e a dificuldade de encontrar atendimento
+            especializado. Por isso, a comunicação do Projeto Encantar precisa
+            ser clara, responsável e acessível desde o primeiro contato.
+          </p>
+          <p class="text-soft">
+            Na página dedicada às famílias, você encontrará informações sobre
+            como o projeto foi estruturado, como o acesso ao atendimento está
+            previsto e quais são os princípios que orientam o cuidado.
+          </p>
+          <div style="margin-top: var(--space-5);">
+            <Button href="/familias" variant="primary">
+              Acessar página para famílias
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Governança" />
+      <h2>Uma estrutura institucional pensada para dar sustentação ao projeto</h2>
+      <p class="lead">
+        O Projeto Encantar opera dentro de uma governança tripartite, com
+        participação institucional do IBASS, da Prefeitura de São José do Rio
+        Preto e da estrutura de fiscalização e regularização associada ao
+        Ministério Público e à Vara da Infância, conforme os documentos do
+        projeto.
+      </p>
+      <p class="text-soft" style="max-width: 720px; margin-top: var(--space-3);">
+        Essa estrutura busca garantir continuidade institucional,
+        responsabilidade na execução e maior confiança pública.
+      </p>
+      <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <Button href="/transparencia">Transparência</Button>
+        <Button href="/ouvidoria">Ouvidoria</Button>
+      </div>
+
+      <div style="margin-top: var(--space-6);">
+        <LegalHold>
+          A menção institucional ao Ministério Público e à Vara da Infância
+          precisa ser validada pelo advogado do IBASS antes da publicação.
+          A mesma regra se aplica à página de Transparência.
+        </LegalHold>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Compromisso" />
+      <h2>Um compromisso com cuidado, evidência e dignidade</h2>
+      <p class="lead">
+        O Projeto Encantar nasce para transformar uma espera invisível em uma
+        resposta concreta, estruturada e pública. É a construção de um modelo
+        de cuidado que une ciência, acolhimento e responsabilidade social.
+      </p>
+      <div style="margin-top: var(--space-6); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <Button href="/contato" variant="primary">Fale conosco</Button>
+        <Button href="/sobre">Entenda como o projeto funciona</Button>
+        <Button href={`mailto:${site.organization.email}`}>
+          {site.organization.email}
+        </Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+    }
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 1024px) {
+    .flow {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .flow {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

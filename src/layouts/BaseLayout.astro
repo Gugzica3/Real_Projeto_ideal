@@ -1,0 +1,94 @@
+---
+import "~/styles/global.css";
+import Nav from "~/components/organisms/Nav.astro";
+import Footer from "~/components/organisms/Footer.astro";
+import CookieBanner from "~/components/organisms/CookieBanner.astro";
+import { site } from "~/data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  noIndex?: boolean;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = site.description,
+  noIndex = false,
+  ogImage,
+} = Astro.props;
+
+const fullTitle =
+  title === site.name ? site.name : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImageHref = ogImage
+  ? new URL(ogImage, site.url).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#6a5b8f" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImageHref && <meta property="og:image" content={ogImageHref} />}
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={ogImageHref ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Estrutura JSON-LD -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "MedicalOrganization",
+      name: site.name,
+      url: site.url,
+      description: site.description,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Av. Presidente Juscelino Kubitschek de Oliveira, 1921",
+        addressLocality: "São José do Rio Preto",
+        addressRegion: "SP",
+        addressCountry: "BR",
+      },
+      email: site.organization.email,
+      parentOrganization: {
+        "@type": "Organization",
+        name: site.organization.name,
+        url: site.organization.site,
+      },
+    })} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Pular para o conteúdo</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CookieBanner />
+  </body>
+</html>

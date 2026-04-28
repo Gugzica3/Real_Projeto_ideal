@@ -1,0 +1,92 @@
+---
+interface Props {
+  items: ReadonlyArray<{ q: string; a: string }>;
+}
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item) => (
+      <details class="faq__item">
+        <summary class="faq__question">
+          <span>{item.q}</span>
+          <span class="faq__icon" aria-hidden="true" />
+        </summary>
+        <p class="faq__answer">{item.a}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .faq__item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    transition: box-shadow var(--duration-fast) var(--easing);
+  }
+
+  .faq__item[open] {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq__question {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    font-weight: var(--fw-medium);
+    list-style: none;
+    color: var(--color-text);
+  }
+
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    position: relative;
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: "";
+    position: absolute;
+    background: var(--color-text-muted);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform var(--duration-fast) var(--easing);
+  }
+
+  .faq__icon::before {
+    width: 12px;
+    height: 1.5px;
+  }
+
+  .faq__icon::after {
+    width: 1.5px;
+    height: 12px;
+  }
+
+  .faq__item[open] .faq__icon::after {
+    transform: translate(-50%, -50%) scaleY(0);
+  }
+
+  .faq__answer {
+    margin-top: var(--space-3);
+    color: var(--color-text-soft);
+    line-height: var(--lh-relaxed);
+  }
+</style>

@@ -1,0 +1,155 @@
+---
+import PageLayout from "~/layouts/PageLayout.astro";
+import ContactForm from "~/components/organisms/ContactForm.astro";
+import Card from "~/components/molecules/Card.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+import Button from "~/components/atoms/Button.astro";
+import { site } from "~/data/site";
+
+const channels = [
+  {
+    label: "E-mail institucional",
+    value: site.organization.email,
+    href: `mailto:${site.organization.email}`,
+  },
+  {
+    label: "Site do IBASS",
+    value: "ibass.com.br",
+    href: site.organization.site,
+    external: true,
+  },
+  {
+    label: "Endereço",
+    value: site.organization.address,
+  },
+  {
+    label: "Horário de atendimento",
+    value: site.organization.hours,
+  },
+];
+---
+
+<PageLayout
+  title="Contato"
+  eyebrow="Contato"
+  pageTitle="Estamos aqui. Fala com a gente."
+  pageSubtitle="Se você tem uma dúvida, quer entender como o atendimento funciona ou precisa de orientação para a sua família, nossos canais estão abertos para isso."
+  description="Canais oficiais de contato, formulário, ouvidoria e imprensa do Projeto Encantar."
+>
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Canais oficiais" />
+      <h2>Como falar com a gente</h2>
+
+      <div class="grid grid--2" style="margin-top: var(--space-6);">
+        {
+          channels.map((c) => (
+            <Card variant="default" tag={c.label}>
+              {c.href ? (
+                <a
+                  href={c.href}
+                  {...(c.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  {c.value}
+                </a>
+              ) : (
+                <span>{c.value}</span>
+              )}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <Eyebrow text="Formulário" />
+      <h2>Prefere escrever direto pra gente?</h2>
+      <p class="lead">
+        Preencha os campos abaixo e responderemos pelo e-mail informado. Suas
+        informações são tratadas com sigilo conforme nossa Política de
+        Privacidade.
+      </p>
+      <div style="margin-top: var(--space-6);">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ouvidoria">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <Eyebrow text="Ouvidoria" />
+          <h2>Ouvidoria</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Nossa ouvidoria existe para receber sugestões, elogios, críticas e
+            manifestações relacionadas ao Projeto Encantar. Todas as mensagens
+            são registradas e recebem retorno formal.
+          </p>
+          <div style="margin-top: var(--space-5);">
+            <Button href="/ouvidoria" variant="primary">Acessar a ouvidoria</Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="imprensa">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <Eyebrow text="Imprensa" />
+          <h2>Imprensa</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Se você é jornalista ou produz conteúdo sobre saúde pública,
+            neurodivergência ou políticas sociais, entre em contato com a
+            nossa equipe pelo e-mail institucional com o assunto:
+            <strong>Imprensa</strong>.
+          </p>
+          <div style="margin-top: var(--space-5);">
+            <Button href={`mailto:${site.organization.email}?subject=Imprensa`}>
+              {site.organization.email}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Ainda com dúvidas?</h2>
+      <p class="lead">
+        Acesse a página para famílias e encontre respostas objetivas sobre
+        como o nosso cuidado funciona e como sua família pode entrar no
+        atendimento.
+      </p>
+      <div style="margin-top: var(--space-5);">
+        <Button href="/familias" variant="primary">Ver informações para famílias</Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

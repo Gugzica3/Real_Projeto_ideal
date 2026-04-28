@@ -1,0 +1,110 @@
+---
+import BaseLayout from "~/layouts/BaseLayout.astro";
+import Button from "~/components/atoms/Button.astro";
+---
+
+<BaseLayout
+  title="Mensagem recebida"
+  description="Recebemos sua mensagem. Em breve nossa equipe entrará em contato."
+  noIndex
+>
+  <section class="thanks">
+    <div class="container thanks__inner">
+      <div class="thanks__icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 33l12 12 24-26" />
+        </svg>
+      </div>
+      <h1>Mensagem recebida.</h1>
+      <p class="thanks__body">
+        Obrigado pelo seu contato. Nossa equipe responde em até dois dias
+        úteis pelo e-mail informado. Se for urgente, escreva direto para
+        <a href="mailto:contato@ibass.com.br">contato@ibass.com.br</a>.
+      </p>
+
+      <div class="thanks__next">
+        <h2 class="thanks__title">Enquanto isso</h2>
+        <ul class="thanks__list">
+          <li>
+            <a href="/sobre">Conheça o projeto</a> — entenda como o Encantar
+            foi estruturado.
+          </li>
+          <li>
+            <a href="/familias">Para famílias</a> — informações sobre como o
+            atendimento funciona.
+          </li>
+          <li>
+            <a href="/transparencia">Transparência</a> — governança e
+            documentos institucionais.
+          </li>
+        </ul>
+      </div>
+
+      <div class="thanks__actions">
+        <Button href="/" variant="primary">Voltar para a Home</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    min-height: 60vh;
+    padding-block: var(--space-9);
+    background:
+      radial-gradient(
+        ellipse at top right,
+        var(--color-primary-soft) 0%,
+        transparent 60%
+      ),
+      var(--color-bg);
+  }
+
+  .thanks__inner {
+    max-width: 640px;
+  }
+
+  .thanks__icon {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-5);
+  }
+
+  .thanks__body {
+    margin-top: var(--space-4);
+    color: var(--color-text-soft);
+    font-size: var(--fs-md);
+    line-height: var(--lh-relaxed);
+  }
+
+  .thanks__next {
+    margin-top: var(--space-7);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+  }
+
+  .thanks__title {
+    font-size: var(--fs-md);
+    margin-bottom: var(--space-3);
+  }
+
+  .thanks__list {
+    display: grid;
+    gap: var(--space-3);
+    color: var(--color-text-soft);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-relaxed);
+  }
+
+  .thanks__actions {
+    margin-top: var(--space-6);
+  }
+</style>

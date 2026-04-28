@@ -1,0 +1,304 @@
+---
+import PageLayout from "~/layouts/PageLayout.astro";
+import Card from "~/components/molecules/Card.astro";
+import AudienceChart from "~/components/molecules/AudienceChart.astro";
+import StatNumber from "~/components/atoms/StatNumber.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+import Button from "~/components/atoms/Button.astro";
+import LegalHold from "~/components/molecules/LegalHold.astro";
+import {
+  pillars,
+  capacity,
+  team,
+  governance,
+  values,
+  epidemiology,
+} from "~/data/project";
+
+const aboutDifferentials = [
+  {
+    title: "Gratuidade total via SUS",
+    body: "Zero custo para as famílias. Em um mercado onde uma sessão de ABA custa entre R$ 150 e R$ 300, isso é um diferencial real e transformador.",
+  },
+  {
+    title: "Base científica sólida",
+    body: "ABA contemporânea, naturalista e humanizada. Protocolos como ADOS-2 e WISC. Tudo verificável e baseado em evidências.",
+  },
+  {
+    title: "Governança inovadora",
+    body: "Estrutura tripartite com fiscalização independente, segurança jurídica e continuidade institucional.",
+  },
+  {
+    title: "Referência comprovada",
+    body: "Modelo baseado em um ambulatório com o mesmo nome que opera há mais de 10 anos em Curitiba, com efetividade clínica comprovada.",
+  },
+  {
+    title: "Abordagem centrada na família",
+    body: "O cuidado não se restringe à criança. Acolhemos e capacitamos todo o núcleo familiar.",
+  },
+  {
+    title: "Impacto regional",
+    body: "Pensamos além de São José do Rio Preto. Nossa visão alcança os 102 municípios da DRS15.",
+  },
+];
+---
+
+<PageLayout
+  title="O Projeto"
+  eyebrow="Sobre"
+  pageTitle="Somos um centro de neurodivergência construído com ciência, cuidado e responsabilidade pública."
+  pageSubtitle="Nascemos para oferecer diagnóstico, tratamento clínico, educacional e terapêutico de excelência para pessoas com TEA, TDAH e outras neurodivergências, com atendimento 100% gratuito via SUS e apoio integral às famílias."
+  description="Conheça a origem, missão, valores, equipe e governança do Projeto Encantar."
+>
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Origem" />
+      <h2>Por que existimos</h2>
+      <div class="prose">
+        <p>
+          São José do Rio Preto vive uma demanda crescente por atendimento
+          especializado em neurodivergência. Em 2014, havia 127 crianças
+          diagnosticadas na rede municipal. Em 2024, esse número chegou a
+          1.423 — um crescimento de mais de 1.000% em dez anos.
+        </p>
+        <p class="text-soft">
+          Estimamos que hoje existam cerca de 6.050 pessoas com TEA no
+          município. Milhares delas, e suas famílias, seguem sem perspectiva
+          de atendimento. O Projeto Encantar nasceu para responder a essa
+          realidade com estrutura, método e humanidade.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="mission-grid">
+        <div>
+          <Eyebrow text="Missão" />
+          <h2>Nossa missão</h2>
+          <p class="lead">
+            Oferecer diagnóstico, tratamento clínico, educacional e
+            terapêutico de excelência para pessoas com TEA, TDAH e outras
+            neurodivergências, com apoio integral às famílias e capacitação de
+            profissionais de saúde e educação, em ambiente humanizado e
+            baseado em evidências científicas.
+          </p>
+        </div>
+
+        <div>
+          <Eyebrow text="Visão" />
+          <h2>Nossa visão</h2>
+          <p class="lead">
+            Ser referência nacional em atendimento e pesquisa em
+            neurodivergência, com impacto regional em São José do Rio Preto e
+            nos 102 municípios da DRS15.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-7);">
+        <Eyebrow text="Valores" />
+        <h2>Nossos valores</h2>
+        <ul class="values">
+          {values.map((v) => <li class="values__item">{v}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Modelo assistencial" />
+      <h2>Como estruturamos o nosso cuidado</h2>
+      <p class="lead">
+        Nosso modelo foi construído a partir de quatro pilares que garantem
+        consistência clínica, individualização do atendimento e integração com
+        a família e a rede pública.
+      </p>
+
+      <div class="grid grid--4" style="margin-top: var(--space-6);">
+        {pillars.map((p) => <Card variant="default" tag={p.tag}>{p.body}</Card>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Quem atendemos" />
+      <h2>Quem atendemos</h2>
+      <p class="lead">
+        Nosso atendimento é voltado para crianças e adolescentes com suspeita
+        ou diagnóstico de neurodivergência, encaminhados pela rede municipal
+        de saúde.
+      </p>
+
+      <div style="margin-top: var(--space-6);">
+        <AudienceChart data={epidemiology.audience} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Capacidade" />
+      <h2>Nossa capacidade operacional</h2>
+
+      <div class="grid grid--3" style="margin-top: var(--space-6);">
+        <Card variant="default" tag="Por dia">
+          <StatNumber value={String(capacity.perDay)} label="atendimentos" />
+        </Card>
+        <Card variant="default" tag="Por semana">
+          <StatNumber value={String(capacity.perWeek)} label="atendimentos" />
+        </Card>
+        <Card variant="default" tag="Por mês">
+          <StatNumber value={capacity.perMonth.toLocaleString("pt-BR")} label="atendimentos" />
+        </Card>
+      </div>
+      <p class="text-soft" style="margin-top: var(--space-4);">
+        Funcionamento: {capacity.hours}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <Eyebrow text="Equipe" />
+      <h2>Nossa equipe</h2>
+      <p class="lead">
+        Reunimos profissionais especializados em neurodivergência, com foco em
+        atendimento direto, suporte familiar e coordenação clínica.
+      </p>
+
+      <ul class="team" style="margin-top: var(--space-6);">
+        {
+          team.map((member) => (
+            <li class="team__item">
+              <strong class="team__role">{member.role}</strong>
+              <span class="team__focus">{member.focus}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Eyebrow text="Governança" />
+      <h2>Uma estrutura construída para durar</h2>
+      <p class="lead">
+        Operamos dentro de uma governança tripartite que une execução,
+        articulação pública e fiscalização independente.
+      </p>
+
+      <div class="grid grid--3" style="margin-top: var(--space-6);">
+        {
+          governance.parts.map((p) => (
+            <Card variant="default" title={p.name}>
+              {p.role}
+            </Card>
+          ))
+        }
+      </div>
+
+      <p class="text-soft" style="margin-top: var(--space-5); max-width: 720px;">
+        Essa estrutura garante continuidade institucional, responsabilidade na
+        execução e maior confiança pública.
+      </p>
+
+      <div style="margin-top: var(--space-5);">
+        <LegalHold>
+          A menção institucional ao Ministério Público e à Vara da Infância
+          precisa ser validada pelo advogado do IBASS antes da publicação.
+        </LegalHold>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <Eyebrow text="Diferenciais" />
+      <h2>O que nos diferencia</h2>
+
+      <div class="grid grid--2" style="margin-top: var(--space-6);">
+        {
+          aboutDifferentials.map((d) => (
+            <Card variant="default" title={d.title}>
+              {d.body}
+            </Card>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Quer entender como sua família pode acessar o atendimento?</h2>
+      <div style="margin-top: var(--space-5); display: flex; gap: var(--space-3); flex-wrap: wrap;">
+        <Button href="/familias" variant="primary">Informações para famílias</Button>
+        <Button href="/contato">Fale conosco</Button>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+
+  @media (max-width: 720px) {
+    .mission-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .values__item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    font-weight: var(--fw-medium);
+  }
+
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .team__item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .team__role {
+    color: var(--color-text);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-sm);
+  }
+
+  .team__focus {
+    color: var(--color-text-soft);
+    font-size: var(--fs-sm);
+    line-height: var(--lh-relaxed);
+  }
+</style>

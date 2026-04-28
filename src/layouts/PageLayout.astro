@@ -1,0 +1,59 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  pageTitle: string;
+  pageSubtitle?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  pageTitle,
+  pageSubtitle,
+  noIndex,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noIndex={noIndex}>
+  <header class="page-header">
+    <div class="container">
+      {eyebrow && <Eyebrow text={eyebrow} />}
+      <h1 class="page-header__title">{pageTitle}</h1>
+      {pageSubtitle && <p class="page-header__subtitle">{pageSubtitle}</p>}
+    </div>
+  </header>
+  <slot />
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: clamp(var(--space-7), 8vw, var(--space-9))
+      clamp(var(--space-5), 4vw, var(--space-7));
+    background:
+      radial-gradient(
+        ellipse at top right,
+        var(--color-primary-soft) 0%,
+        transparent 60%
+      ),
+      var(--color-bg);
+  }
+
+  .page-header__title {
+    max-width: 880px;
+  }
+
+  .page-header__subtitle {
+    margin-top: var(--space-4);
+    max-width: 680px;
+    color: var(--color-text-soft);
+    font-size: var(--fs-md);
+    line-height: var(--lh-relaxed);
+  }
+</style>

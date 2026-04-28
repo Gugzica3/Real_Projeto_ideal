@@ -1,0 +1,95 @@
+---
+import Button from "~/components/atoms/Button.astro";
+import Eyebrow from "~/components/atoms/Eyebrow.astro";
+
+interface Action {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  actions?: ReadonlyArray<Action>;
+}
+
+const { eyebrow, title, subtitle, actions = [] } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container hero__inner">
+    {eyebrow && <Eyebrow text={eyebrow} />}
+    <h1 class="hero__title">{title}</h1>
+    {subtitle && <p class="hero__subtitle">{subtitle}</p>}
+    {
+      actions.length > 0 && (
+        <div class="hero__actions">
+          {actions.map((a) => (
+            <Button href={a.href} variant={a.variant ?? "secondary"}>
+              {a.label}
+            </Button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <div class="hero__decor" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(var(--space-8), 10vw, var(--space-10));
+    overflow: hidden;
+    background:
+      radial-gradient(
+        ellipse at top right,
+        var(--color-primary-soft) 0%,
+        transparent 55%
+      ),
+      var(--color-bg);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__subtitle {
+    margin-top: var(--space-5);
+    font-size: var(--fs-md);
+    color: var(--color-text-soft);
+    max-width: 56ch;
+    line-height: var(--lh-relaxed);
+  }
+
+  .hero__actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hero__decor {
+    position: absolute;
+    inset: auto -10% -40% auto;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-accent) 25%, transparent) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+</style>
